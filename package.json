@@ -1,0 +1,8 @@
+{
+  "name": "mbti-middleschool-quiz",
+  "private": true,
+  "description": "중학생 MBTI 간이검사 (로컬 확인용)",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000"
+  }
+}

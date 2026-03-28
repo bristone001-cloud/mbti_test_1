@@ -305,8 +305,12 @@
   const scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
 
   function showScreen(name) {
-    Object.values(screens).forEach((el) => el.classList.remove("active"));
-    screens[name].classList.add("active");
+    const target = screens[name];
+    if (!target) return;
+    Object.values(screens).forEach((node) => {
+      if (node) node.classList.remove("active");
+    });
+    target.classList.add("active");
   }
 
   function renderMarkdownBold(text) {
@@ -319,8 +323,9 @@
   }
 
   function fillList(id, items) {
-    const el = document.getElementById(id);
-    el.innerHTML = items.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+    const listEl = document.getElementById(id);
+    if (!listEl) return;
+    listEl.innerHTML = items.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
   }
 
   function escapeHtml(s) {
@@ -332,15 +337,20 @@
   function renderQuestion() {
     const q = QUESTIONS[currentIndex];
     const total = QUESTIONS.length;
-    document.getElementById("q-index").textContent = String(currentIndex + 1);
-    document.getElementById("q-total").textContent = String(total);
-    document.getElementById("question-text").textContent = q.text;
-    const pct = Math.round(((currentIndex + 1) / total) * 100);
+    const qIndex = document.getElementById("q-index");
+    const qTotal = document.getElementById("q-total");
+    const qText = document.getElementById("question-text");
     const bar = document.getElementById("progress-bar");
+    const wrap = document.getElementById("choices");
+    if (!q || !qIndex || !qTotal || !qText || !bar || !wrap) return;
+
+    qIndex.textContent = String(currentIndex + 1);
+    qTotal.textContent = String(total);
+    qText.textContent = q.text;
+    const pct = Math.round(((currentIndex + 1) / total) * 100);
     bar.style.width = pct + "%";
     bar.setAttribute("aria-valuenow", String(pct));
 
-    const wrap = document.getElementById("choices");
     wrap.innerHTML = "";
     [q.a, q.b].forEach((opt) => {
       const btn = document.createElement("button");
@@ -373,7 +383,10 @@
   function finishQuiz() {
     const type = computeType();
     const report = TYPE_REPORTS[type];
-    document.getElementById("result-type").textContent = type;
+    if (!report) return;
+    const rt = document.getElementById("result-type");
+    if (!rt) return;
+    rt.textContent = type;
     document.getElementById("result-nickname").textContent = report.nickname;
     document.getElementById("result-summary").textContent = report.summary;
 

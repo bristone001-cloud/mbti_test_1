@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 로그인한 사용자 본인 문서에서 role이 admin인지 (목록 조회 시 반복 평가됨)
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /users/{userId} {
+      // 본인 문서이거나, 관리자면 다른 사용자 문서도 읽기 허용(목록·상세)
+      allow read: if request.auth != null && (
+        request.auth.uid == userId || isAdmin()
+      );
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.approved == false;
+      // 관리자만: 다른 사용자의 approved 를 false → true 로 바꾸는 업데이트만 허용
+      allow update: if request.auth != null && isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved'])
+        && resource.data.approved == false
+        && request.resource.data.approved == true;
+      allow delete: if false;
+    }
+  }
+}

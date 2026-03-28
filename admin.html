@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+  관리자 페이지 (admin.html)
+  - firebase-config.js · Firestore 규칙(관리자 읽기/승인 업데이트)이 맞게 배포되어 있어야 합니다.
+  - 테스트 순서는 admin.js 상단 주석을 참고하세요.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>관리자 페이지 · MBTI 간이검사</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #1e293b;
+      background: #f1f5f9;
+    }
+    .page { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 20px; font-size: 1.75rem; font-weight: 700; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .btn {
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+    .box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .box-title {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .login-status-text { margin: 0; color: #334155; }
+    .section-title { margin: 0 0 12px; font-size: 1.1rem; font-weight: 600; color: #0f172a; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 28px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; font-weight: 600; color: #475569; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .cell-placeholder { color: #94a3b8; font-style: italic; }
+    #admin-data-panels[hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>관리자 페이지</h1>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btn-refresh" title="Firestore에서 사용자 목록을 다시 불러옵니다">새로고침</button>
+      <button type="button" class="btn" id="btn-admin-logout">로그아웃</button>
+    </div>
+
+    <div class="box" id="box-login-status" aria-live="polite">
+      <p class="box-title">현재 로그인 상태</p>
+      <p class="login-status-text" id="login-status-text">초기화 중…</p>
+    </div>
+
+    <!-- role === 'admin' 일 때만 admin.js에서 hidden 해제 -->
+    <div id="admin-data-panels" hidden>
+      <h2 class="section-title">승인 대기 사용자</h2>
+      <div class="table-wrap">
+        <table id="table-pending" aria-label="승인 대기 사용자 목록">
+          <thead>
+            <tr>
+              <th>이메일</th>
+              <th>role</th>
+              <th>approved</th>
+              <th>승인</th>
+            </tr>
+          </thead>
+          <tbody id="table-pending-body">
+            <tr><td colspan="4" class="cell-placeholder">불러오는 중…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">전체 사용자</h2>
+      <div class="table-wrap">
+        <table id="table-all-users" aria-label="전체 사용자 목록">
+          <thead>
+            <tr>
+              <th>이메일</th>
+              <th>role</th>
+              <th>approved</th>
+            </tr>
+          </thead>
+          <tbody id="table-all-users-body">
+            <tr><td colspan="3" class="cell-placeholder">불러오는 중…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
