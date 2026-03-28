@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>중학생 MBTI 간이검사 · 결과 보고서</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <p class="badge">중학생용 · 간이검사</p>
+      <h1>나의 성향 탐색</h1>
+      <p class="lead">
+        본 검사는 놀이·자기이해용 <strong>간이 설문</strong>입니다. 공식 심리검사가 아니며, 결과는 참고용으로만 활용해 주세요.
+      </p>
+    </header>
+
+    <main>
+      <!-- 시작 -->
+      <section id="screen-start" class="card screen active">
+        <h2>검사 안내</h2>
+        <ul class="info-list">
+          <li>문항 <strong>16개</strong>, 약 <strong>5~8분</strong> 정도 걸릴 수 있어요.</li>
+          <li>정답은 없어요. 평소 나에게 더 가깝다고 느끼는 쪽을 고르세요.</li>
+          <li>끝나면 <strong>교우관계</strong>와 <strong>학습방법</strong> 관점에서 장·단점을 정리한 보고서를 볼 수 있어요.</li>
+        </ul>
+        <button type="button" class="btn primary" id="btn-start">검사 시작하기</button>
+      </section>
+
+      <!-- 진행 -->
+      <section id="screen-quiz" class="card screen">
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <p class="q-meta"><span id="q-index">1</span> / <span id="q-total">16</span></p>
+        <h2 class="question" id="question-text"></h2>
+        <div class="choices" id="choices"></div>
+      </section>
+
+      <!-- 결과 -->
+      <section id="screen-result" class="screen">
+        <div class="card result-hero">
+          <p class="result-label">간이 유형 결과</p>
+          <h2 id="result-type" class="result-type"></h2>
+          <p id="result-nickname" class="result-nickname"></p>
+          <p id="result-summary" class="result-summary"></p>
+        </div>
+
+        <div class="report-grid">
+          <article class="card report-block">
+            <h3>교우관계</h3>
+            <p class="report-intro" id="peer-intro"></p>
+            <div class="compare">
+              <div class="compare-col pros">
+                <h4>이런 점은 강점</h4>
+                <ul id="peer-pros"></ul>
+              </div>
+              <div class="compare-col cons">
+                <h4>이런 점은 조심하면 좋아요</h4>
+                <ul id="peer-cons"></ul>
+              </div>
+            </div>
+            <p class="report-tip" id="peer-tip"></p>
+          </article>
+
+          <article class="card report-block">
+            <h3>학습방법</h3>
+            <p class="report-intro" id="study-intro"></p>
+            <div class="compare">
+              <div class="compare-col pros">
+                <h4>잘 맞는 공부 스타일</h4>
+                <ul id="study-pros"></ul>
+              </div>
+              <div class="compare-col cons">
+                <h4>어려울 수 있는 부분</h4>
+                <ul id="study-cons"></ul>
+              </div>
+            </div>
+            <p class="report-tip" id="study-tip"></p>
+          </article>
+        </div>
+
+        <div class="card footnote">
+          <h4>비교 분석 한 줄 정리</h4>
+          <p id="compare-summary"></p>
+          <button type="button" class="btn secondary" id="btn-retry">다시 검사하기</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>교우관계는 사람을 대하는 방식, 학습방법은 정보를 받아들이고 정리하는 방식으로 나누어 보았습니다. 모든 유형에게 좋은 점과 성장할 점이 있어요.</small>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
